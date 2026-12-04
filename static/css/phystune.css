@@ -1,0 +1,98 @@
+/* PhysTune page: additions on top of the styles copied from the BRIC page
+   (bulma, index.css, custom.css are unchanged copies). */
+
+/* The box of a video is known before its metadata arrives, so the page does not jump while loading. */
+.ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-16-3 {
+  aspect-ratio: 16 / 3;
+}
+
+/* Teaser: the two rows of the paper teaser, one above the other. */
+.teaser-figure img + img {
+  margin-top: 0.75rem;
+}
+
+.teaser-caption {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+}
+
+/* The one accent color: key words in the headings and in the teaser line. */
+.hl {
+  color: #d35400;
+}
+
+/* Bulma's footer is #fafafa; the whole page is white. */
+.footer {
+  background-color: #fff;
+}
+
+/* Short clips with their text prompt underneath: 3 per row, 2 on tablets, 1 on phones. */
+.clip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.clip-grid video {
+  border-radius: 10px;
+}
+
+.clip-grid .clip-caption {
+  margin-top: 0.4rem;
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 1023px) {
+  .clip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .clip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Three-panel comparison videos are 16:3. On a narrow screen they would shrink to a sliver,
+   so they keep a minimum width and scroll sideways instead. */
+.wide-strip {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.wide-strip video {
+  min-width: 900px;
+}
+
+/* Shown in place of a figure or video that is not in the repository yet (see index.js). */
+.media-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 8rem;
+  border: 1px dashed #bbb;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  color: #888;
+  font-size: 1rem;
+}
+
+.wide-strip .media-missing {
+  min-width: 900px;
+}
+
+.bibtex {
+  border-radius: 10px;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}

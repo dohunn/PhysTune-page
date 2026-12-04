@@ -1,0 +1,3 @@
+# local helper scripts (they read from outside this repository)
+tools/
+.DS_Store

@@ -1,0 +1,46 @@
+.match-video-width {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    padding-inline: clamp(12px, 4vw, 24px);
+}
+
+/* .match-video-width video, */
+.match-video-width video:not(.video_ttg_input),
+.match-video-width img,
+.match-video-width canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.match-video-width .title.is-1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.match-video-width .title.is-3 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.match-video-width .title.is-4 {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+}
+
+.match-video-width .content {
+    font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+}
+
+.match-video-width .columns {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.match-video-width .column {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.match-video-width .results-carousel .item video {
+    width: 100%;
+    height: auto;
+    display: block;
+}

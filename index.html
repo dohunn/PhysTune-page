@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <!-- TODO: the paper title goes in <title>, description and og:title (search results show these) -->
+  <meta name="description" content="PhysTune: [TODO paper title]">
+  <meta name="keywords" content="PhysTune, physics-based character control, diffusion motion planner, text-to-motion, human-object interaction">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PhysTune: [TODO paper title]">
+  <meta property="og:description" content="PhysTune: [TODO paper title]">
+  <meta property="og:url" content="https://dohunn.github.io/PhysTune-page/">
+  <meta property="og:image" content="https://dohunn.github.io/PhysTune-page/static/images/teaser_t2m.png">
+  <title>PhysTune: [TODO paper title]</title>
+
+  <!-- TODO (optional): Google Analytics with this page's own measurement ID -->
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/custom.css">
+  <link rel="stylesheet" href="./static/css/phystune.css">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+  <!-- Title, authors, links -->
+  <section class="publication-header">
+    <div class="hero-body">
+      <div class="container is-max-widescreen">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+
+            <!-- TODO: paper title -->
+            <h1 class="title is-2 publication-title">
+              PhysTune:<br>[TODO paper title]
+            </h1>
+
+            <!-- TODO: authors -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">[Author 1]</span>,
+              <span class="author-block">[Author 2]</span>,
+              <span class="author-block">[Author 3]</span>
+            </div>
+
+            <!-- TODO: affiliation -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                [Affiliation]
+              </span>
+            </div>
+
+            <div class="publication-links">
+              <!-- TODO: arXiv link -->
+              <span class="link-block">
+                <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- TODO: code link -->
+              <span class="link-block">
+                <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser: the two rows of the paper teaser. To switch to a video later, replace the two <img> with
+       <video class="video_input ratio-16-9" controls muted loop playsinline preload="metadata">
+         <source src="./static/videos/teaser.mp4" type="video/mp4">
+       </video> -->
+  <section class="hero teaser">
+    <div class="hero-body">
+      <div class="match-video-width teaser-figure">
+        <img src="./static/images/teaser_t2m.png"
+          alt="Text-to-motion: the pretrained planner's plan ends in early termination, while PhysTune runs forward and completes a cartwheel.">
+        <img src="./static/images/teaser_hoi.png"
+          alt="Human-object interaction: the pretrained planner loses the chair, while PhysTune follows the planned object pose; close-ups show hand-object contact.">
+        <!-- TODO: teaser caption (draft) -->
+        <p class="teaser-caption">
+          PhysTune fine-tunes a pretrained kinematic motion planner with <span class="hl">physics feedback</span>,
+          turning plans that fail in simulation into plans that <span class="hl">can be executed</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">Abstract</h2>
+      <div class="content has-text-justified">
+        <!-- TODO: abstract of the arXiv version -->
+        <p>
+          [TODO abstract]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method overview -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">Method Overview</h2>
+      <div class="content has-text-justified">
+        <!-- TODO: put the overview figure at static/images/overview.png -->
+        <img src="./static/images/overview.png" alt="Overview of PhysTune" style="width:100%;height:auto;" />
+        <!-- TODO: overview caption -->
+        <p>
+          [TODO overview caption]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / after fine-tuning -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">One Planner, <span class="hl">Before and After</span> Physics Fine-Tuning</h2>
+      <div class="content has-text-justified">
+        <!-- TODO: description (draft) -->
+        <p>
+          The pretrained planner (left) and the same planner after PhysTune (right), executed in simulation by the
+          same tracking controller.
+        </p>
+      </div>
+
+      <!-- TODO: these two videos do not exist yet (pretrained planner | PhysTune, side by side) -->
+      <div class="content has-text-centered" style="margin-top: 1.5rem;">
+        <h4 class="title is-4">Text-to-Motion</h4>
+        <video class="video_input ratio-16-9" controls muted loop playsinline preload="metadata">
+          <source src="./static/videos/before_after/t2m_01.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="content has-text-centered" style="margin-top: 1.5rem;">
+        <h4 class="title is-4">Human&ndash;Object Interaction</h4>
+        <video class="video_input ratio-16-9" controls muted loop playsinline preload="metadata">
+          <source src="./static/videos/before_after/hoi_01.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- PhysTune results -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">One Method, <span class="hl">Two Tasks</span></h2>
+
+      <div class="content has-text-centered" style="margin-top:20px;">
+        <h4 class="title is-4">Long-Horizon Text-to-Motion from <span class="hl">Consecutive Text Prompts</span></h4>
+        <!-- TODO: description (draft) -->
+        <p>
+          Each of the two long videos is a single simulated episode driven by 32 consecutive text prompts. The
+          current prompt is shown at the top left.
+        </p>
+        <div id="results-t2m" class="carousel results-carousel">
+          <div class="item">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/t2m/928_cartwheel.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/t2m/053.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="item">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/t2m/052.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="content has-text-centered" style="margin-top: 2.5rem;">
+        <h4 class="title is-4"><span class="hl">Lift, Pull, Kick</span>: Text-Driven Human&ndash;Object Interaction</h4>
+        <!-- TODO: description (draft) -->
+        <p>
+          Red spheres: planned joint positions. Green points: planned object pose.
+        </p>
+        <div class="clip-grid">
+          <div class="clip">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/hoi/sub14_smalltable_014.mp4" type="video/mp4">
+            </video>
+            <p class="clip-caption">&ldquo;Lift the smalltable above your head, walk, and put the smalltable
+              down.&rdquo;</p>
+          </div>
+          <div class="clip">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/hoi/sub14_smallbox_026.mp4" type="video/mp4">
+            </video>
+            <p class="clip-caption">&ldquo;Lift the smallbox, rotate the smallbox, and set it back down.&rdquo;</p>
+          </div>
+          <div class="clip">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/hoi/sub14_monitor_016.mp4" type="video/mp4">
+            </video>
+            <p class="clip-caption">&ldquo;Grasp the sides of the monitor, tilt it, pull the monitor, and set it back
+              down.&rdquo;</p>
+          </div>
+          <div class="clip">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/hoi/sub14_floorlamp_020.mp4" type="video/mp4">
+            </video>
+            <p class="clip-caption">&ldquo;Pull the floorlamp, and set it back down.&rdquo;</p>
+          </div>
+          <div class="clip">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/hoi/sub14_suitcase_018.mp4" type="video/mp4">
+            </video>
+            <p class="clip-caption">&ldquo;Kick the suitcase, and set it back down.&rdquo;</p>
+          </div>
+          <div class="clip">
+            <video class="ratio-16-9" controls muted loop playsinline preload="metadata">
+              <source src="./static/videos/results/hoi/sub14_smallbox_037.mp4" type="video/mp4">
+            </video>
+            <p class="clip-caption">&ldquo;Pull the smallbox, and set it back down.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison with other methods -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">Comparison with RobotMDM and DPPO</h2>
+      <div class="content has-text-justified">
+        <!-- TODO: description (draft) -->
+        <p>
+          PhysTune, RobotMDM [1] and DPPO [2] on the same text prompts. Red spheres are the planned joint positions.
+          A humanoid turns blue at the frame where its episode is terminated.
+        </p>
+      </div>
+
+      <div class="content has-text-centered" style="margin-top: 1.5rem;">
+        <h4 class="title is-4">Text-to-Motion</h4>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/t2m/053_j4.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/t2m/053_j9.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/t2m/052_j3.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/t2m/063_j9.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <div class="content has-text-centered" style="margin-top: 2.5rem;">
+        <h4 class="title is-4">Human&ndash;Object Interaction</h4>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/hoi/sub14_smallbox_026.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/hoi/sub14_monitor_016.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/hoi/sub14_suitcase_018.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="wide-strip">
+          <video class="video_input ratio-16-3" controls muted loop playsinline preload="metadata">
+            <source src="./static/videos/comparison/hoi/sub14_floorlamp_020.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <!-- TODO: BibTeX of the arXiv version -->
+      <pre class="bibtex"><code>@article{phystune,
+  title   = {PhysTune: [TODO paper title]},
+  author  = {[TODO authors]},
+  journal = {arXiv preprint arXiv:[TODO]},
+  year    = {[TODO]}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- References -->
+  <section class="section">
+    <div class="match-video-width">
+      <h2 class="title is-3 has-text-centered">References</h2>
+      <div class="content">
+        <!-- TODO: check both entries against the paper's bibliography -->
+        <ol>
+          <li>Serifi et al., <em>"Robot Motion Diffusion Model: Motion Generation for Robotic Characters"</em>,
+            SIGGRAPH Asia, 2024.
+          </li>
+          <li>Ren et al., <em>"Diffusion Policy Policy Optimization"</em>, International Conference on Learning
+            Representations, 2025.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="match-video-width">
+      <div class="content">
+        <p>
+          This website is licensed under a <a rel="license"
+            href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0
+            International License</a>.
+        </p>
+        <p>
+          Website source code based on the <a href="https://nerfies.github.io">Nerfies</a> project page. If you want to
+          reuse their <a href="https://github.com/nerfies/nerfies.github.io">source code</a>, please credit them
+          appropriately.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
