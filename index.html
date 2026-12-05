@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <!-- TODO: the paper title goes in <title>, description and og:title (search results show these) -->
-  <meta name="description" content="PhysTune: [TODO paper title]">
+  <meta name="description" content="PhysTune: Closed-Loop Physical Alignment of Autoregressive Motion Diffusion">
   <meta name="keywords" content="PhysTune, physics-based character control, diffusion motion planner, text-to-motion, human-object interaction">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:type" content="website">
@@ -46,15 +46,15 @@
 
             <!-- TODO: authors -->
             <div class="is-size-5 publication-authors">
-              <span class="author-block">[Author 1]</span>,
-              <span class="author-block">[Author 2]</span>,
-              <span class="author-block">[Author 3]</span>
+              <span class="author-block">Dohun Lim</span>,
+              <span class="author-block">Sungchan Kim</span>,
+              <!-- <span class="author-block">[Author 3]</span> -->
             </div>
 
             <!-- TODO: affiliation -->
             <div class="is-size-5 publication-authors">
               <span class="author-block">
-                [Affiliation]
+                Department of Computer Science and Artificial Intelligence, Jeonbuk National University
               </span>
             </div>
 
@@ -113,7 +113,7 @@
       <div class="content has-text-justified">
         <!-- TODO: abstract of the arXiv version -->
         <p>
-          [TODO abstract]
+          Diffusion models generate expressive motion under diverse conditions and increasingly serve as planners for physics-based tracking controllers. When a plan exceeds the controller's capabilities or violates environmental constraints, tracking errors can accumulate over long sequences and disrupt the precise contacts required for human-object interaction. We introduce PhysTune, a reinforcement learning method that fine-tunes a pretrained autoregressive motion diffusion model using feedback from closed-loop execution in a physics simulator. We treat each motion chunk passed to the controller as a single action and the intermediate denoising states as latent variables. Using importance sampling over the latent denoising trajectory, we derive an unbiased estimator of the action likelihood ratio for chunk-level proximal policy optimization (PPO). Moving PPO clipping from individual denoising steps to the motion chunk ties the policy update to the action whose execution the simulator evaluates. We decompose the variance of the estimator into contributions from individual diffusion transitions and use this analysis to reduce variance by fixing the final denoising transition to that of the pretrained model. On long-term text-driven motion generation and human-object interaction tasks, PhysTune improves physical alignment between planned and executed motion and achieves higher execution success rate than existing methods. These gains hold across different motion planners and persist when PhysTune is combined with controller adaptation.
         </p>
       </div>
     </div>
@@ -125,7 +125,7 @@
       <h2 class="title is-3 has-text-centered">Method Overview</h2>
       <div class="content has-text-justified">
         <!-- TODO: put the overview figure at static/images/overview.png -->
-        <img src="./static/images/overview.png" alt="Overview of PhysTune" style="width:100%;height:auto;" />
+        <img src="./static/images/method_overview.png" alt="Overview of PhysTune" style="width:100%;height:auto;" />
         <!-- TODO: overview caption -->
         <p>
           [TODO overview caption]
