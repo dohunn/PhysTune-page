@@ -98,9 +98,15 @@
         <img src="./static/images/teaser_hoi.png"
           alt="Human-object interaction: the pretrained planner loses the chair, while PhysTune follows the planned object pose; close-ups show hand-object contact.">
         <!-- TODO: teaser caption (draft) -->
-        <p class="teaser-caption">
+        <!-- <p class="teaser-caption">
           PhysTune fine-tunes a pretrained kinematic motion planner with <span class="hl">physics feedback</span>,
           turning plans that fail in simulation into plans that <span class="hl">can be executed</span>.
+        </p> -->
+        <p class="teaser-caption">
+          PhysTune fine-tunes an autoregressive diffusion motion planner in a closed loop with PPO on an unbiased estimator of the diffusion likelihood ratio, 
+          improving <span class="hl">physical alignment</span> in long-term T2M and fine-grained HOI.
+          (Top) Unlike the pretrained planner, PhysTune lands successfully after a dynamic <em>&ldquo;Cartwheel&rdquo;</em>.
+          (Bottom) PhysTune reduces the error between the generated and simulated object poses, enabling fine-grained contact with the object.
         </p>
       </div>
     </div>
@@ -128,7 +134,15 @@
         <img src="./static/images/method_overview.png" alt="Overview of PhysTune" style="width:100%;height:auto;" />
         <!-- TODO: overview caption -->
         <p>
-          [TODO overview caption]
+          <b>Method overview.</b>
+          <b>(a) Closed-loop execution.</b>
+          The autoregressive motion diffusion planner generates a motion chunk, which the controller tracks frame by frame in the simulator.
+          The resulting motion conditions the next planning step.
+          <b>(b) Planner optimization.</b>
+          We treat each motion chunk as a single action in the objective <i>&Lscr;</i><sub>PhysTune</sub>&nbsp;(Eq.&nbsp;(7)).
+          For a denoising trajectory sampled from the rollout policy, we compute <i>r</i><sub>diff</sub>(<i>&theta;</i>) by multiplying the current-to-rollout likelihood ratio over all reverse transitions.
+          When clipping is inactive for the sampled action, all denoising transitions except the last contribute to the policy gradient.
+          We omit the conditioning state <b><i>s</i></b><sup><i>h</i></sup> from the transition labels for clarity.
         </p>
       </div>
     </div>
