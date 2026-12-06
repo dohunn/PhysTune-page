@@ -155,10 +155,12 @@
       <div class="content has-text-justified">
         <!-- TODO: description (draft) -->
         <p>
-          Baseline: the pretrained planner with a tracking controller. P &rarr; C: the same planner after PhysTune,
-          with the same controller. P &harr; C: the PhysTune planner with a controller that adapts at test time.
-          Red spheres are the planned joint positions. A humanoid turns blue at the frame where its episode is
-          terminated.
+          The <em>baseline</em> pairs a pretrained planner with a physics-based controller without fine-tuning.
+          P &rarr; C fine-tunes the planner with PhysTune with the controller fixed. For bidirectional alignment
+          (P &harr; C), we combine the planner fine-tuned by PhysTune with BRIC [1], which fine-tunes the controller.
+          All three start from the same pretrained planner and controller.
+          Red spheres are the planned joint positions. Green point cloud shows the generated object pose.
+          A humanoid turns blue at the frame where its episode is terminated.
         </p>
       </div>
 
@@ -300,7 +302,7 @@
       <div class="content has-text-justified">
         <!-- TODO: description (draft) -->
         <p>
-          PhysTune, RobotMDM [1] and DPPO [2] on the same text prompts. Red spheres are the planned joint positions.
+          PhysTune, RobotMDM [2] and DPPO [3] on the same text prompts. Red spheres are the planned joint positions.
           A humanoid turns blue at the frame where its episode is terminated.
         </p>
       </div>
@@ -376,6 +378,9 @@
       <div class="content">
         <!-- TODO: check both entries against the paper's bibliography -->
         <ol>
+          <li>Lim et al., <em>"BRIC: Bridging Kinematic Plans and Physical Control at Test Time"</em>, AAAI Conference
+            on Artificial Intelligence, 2026.
+          </li>
           <li>Serifi et al., <em>"Robot Motion Diffusion Model: Motion Generation for Robotic Characters"</em>,
             SIGGRAPH Asia, 2024.
           </li>
